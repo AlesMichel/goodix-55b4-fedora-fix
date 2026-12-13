@@ -11,6 +11,8 @@ Aplikace v GTK4 a libadwaita pro čtečku otisků **Goodix 27c6:55b4**
 který nahrazuje balík `libfprint` z Fedory. Aplikace ten ovladač neobsahuje,
 jen ho umí stáhnout a nainstalovat.
 
+<p align="center"><img src="screenshots/app-cs.png" alt="Aplikace Otisky prstů" width="420"></p>
+
 ## Co umí
 
 - ukázat, jestli je čtečka připojená a jaká verze ovladače je nainstalovaná,

@@ -12,6 +12,8 @@ The reader works with the
 driver, which replaces Fedora's `libfprint` package. This app does not ship the
 driver, it only downloads and installs it.
 
+<p align="center"><img src="screenshots/app-en.png" alt="Fingerprints app" width="420"></p>
+
 ## Features
 
 - shows whether the reader is connected and which driver version is installed,
