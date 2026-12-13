@@ -324,6 +324,7 @@ class App(Adw.Application):
         for w in self.action_widgets + [b for _, b in self.finger_rows]:
             w.set_sensitive(True)
         self.install_btn.set_sensitive(self.latest is not None)
+        self.verify_btn.set_sensitive(bool(self.fingers))
 
     def on_cancel(self, *_):
         self.cancelled = True
@@ -430,6 +431,8 @@ class App(Adw.Application):
         self.finger_rows = []
         self.empty_row.set_visible(not fingers)
         self.delete_all_btn.set_visible(bool(fingers))
+        if not self.running:
+            self.verify_btn.set_sensitive(bool(fingers))
         for f in fingers:
             row = Adw.ActionRow(title=FINGER_NAMES.get(f, f))
             row.add_prefix(Gtk.Image(icon_name=ICON_FP))
@@ -494,7 +497,7 @@ class App(Adw.Application):
         self.start_task(cancellable=True)
 
         def on_line(line):
-            if "No fingers enrolled" in line or "has no fingers enrolled" in line:
+            if any(t in line for t in ("No fingers enrolled", "has no fingers enrolled", "NoEnrolledPrints")):
                 state["done"] = False
                 self.set_status("Žádný otisk", "Nejdřív nějaký otisk naskenuj.", ICON_WARN)
                 return
