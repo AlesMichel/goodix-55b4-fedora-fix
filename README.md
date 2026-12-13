@@ -28,8 +28,8 @@ jen ho umí stáhnout a nainstalovat.
 ## Instalace
 
 ```sh
-git clone <adresa tohoto repozitáře>
-cd <složka repozitáře>
+git clone https://github.com/AlesMichel/goodix-fingerprint.git
+cd goodix-fingerprint
 ./install.sh
 ```
 
