@@ -1,5 +1,6 @@
 #!/bin/sh
 # Nainstaluje aplikaci "Otisky prstů" pro aktuálního uživatele.
+# Installs the "Fingerprints" app for the current user.
 set -eu
 cd "$(dirname "$0")"
 
@@ -29,12 +30,15 @@ install -m 755 goodix-fingerprint.py "$BIN"
 cat > "$DESKTOP" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Otisky prstů
-Comment=Čtečka Goodix: ovladač, skenování a ověření otisků
+Name=Fingerprints
+Name[cs]=Otisky prstů
+Comment=Goodix reader: driver, fingerprint enrollment and verification
+Comment[cs]=Čtečka Goodix: ovladač, skenování a ověření otisků
 Exec="$BIN"
 Icon=auth-fingerprint-symbolic
 Categories=GTK;Settings;HardwareSettings;
-Keywords=otisk;fingerprint;goodix;fprintd;
+Keywords=fingerprint;goodix;fprintd;login;otisk;otisky;
+Keywords[cs]=otisk;prst;fingerprint;goodix;fprintd;přihlášení;
 StartupNotify=true
 StartupWMClass=$APP_ID
 Terminal=false
@@ -45,4 +49,4 @@ if command -v desktop-file-validate >/dev/null 2>&1; then
 fi
 update-desktop-database "$APPS" 2>/dev/null || true
 
-echo "Hotovo. Aplikaci najdeš v nabídce jako „Otisky prstů“."
+echo "Hotovo / Done: „Otisky prstů“ / \"Fingerprints\" je v nabídce aplikací / is in the app menu."
